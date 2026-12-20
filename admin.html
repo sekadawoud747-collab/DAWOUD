@@ -43,6 +43,10 @@ a{color:var(--pk)}
 
 <div class="w hide" id="app">
   <div class="bar"><h1>لوحة داوود</h1><button class="b s" id="tg" type="button">وضع</button><button class="b s" id="lo" type="button">خروج</button></div>
+  <div class="cd"><b>لينك التجربة للعميل</b><p style="color:var(--mu);font-size:13px">العميل يفتحه ويدخل كزائر على طول، باسمه ومجاله.</p>
+    <div class="row"><div><label>المجال<select id="lf"></select></label></div><div><label>اسم العميل (اختياري)<input id="ln" maxlength="60"></label></div></div>
+    <input id="lu" readonly aria-label="اللينك">
+    <div class="row"><button class="b s" id="lc" type="button">نسخ اللينك</button><button class="b s p" id="lw" type="button">إرسال على واتساب</button></div></div>
   <div class="sm" id="sm"></div>
   <div class="fl" id="fl"></div>
   <div id="ls"></div>
@@ -63,6 +67,13 @@ const MT=["كاش","فودافون كاش","إنستا باي","تحويل بن�
 const money=n=>(Number(n)||0).toLocaleString("en-US")+" ج";
 const dt=t=>t&&t.toDate?t.toDate().toLocaleDateString("ar-EG",{day:"numeric",month:"short",year:"numeric"}):"";
 const waNum=p=>{p=String(p||"").replace(/\D/g,"");return p.startsWith("0")?"20"+p.slice(1):p};
+const FIELDS=["دليفري","مدرسين","عيادات","متاجر","جيم","كافيه","صالون","عقارات","صيدلية","مغسلة سيارات"];
+const glink=(f,n)=>{const u=new URL("./",location.href);u.search="?g=1&f="+f+(n?"&n="+encodeURIComponent(n):"");return u.href};
+$("lf").innerHTML=FIELDS.map((x,i)=>`<option value="${i}">${x}</option>`).join("");
+const upl=()=>{$("lu").value=glink($("lf").value,$("ln").value.trim())};
+$("lf").onchange=upl;$("ln").oninput=upl;upl();
+$("lc").onclick=async()=>{try{await navigator.clipboard.writeText($("lu").value)}catch(e){$("lu").select();document.execCommand("copy")}$("lc").textContent="تم النسخ";setTimeout(()=>$("lc").textContent="نسخ اللينك",1200)};
+$("lw").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("دي نسخة تجريبية من موقعك، جرّبها: "+$("lu").value),"_blank","noopener");
 let L=[],flt="all",cur=null,unP=null,unL=null;
 
 $("lg").onsubmit=async e=>{e.preventDefault();$("le").textContent="";
@@ -103,6 +114,7 @@ function panel(P){
   <div class="cd">المجال: <b>${esc(x.field)}</b> · ${dt(x.createdAt)}<br>الموبايل: ${x.phone?`<a href="tel:${esc(x.phone)}">${esc(x.phone)}</a> · <a target="_blank" rel="noopener" href="https://wa.me/${esc(waNum(x.phone))}">واتساب</a>`:"لم يكتب"}
   <div style="margin-top:8px">${(x.features||[]).map(f=>`<span class="tg">${esc(f)}</span>`).join("")}</div>
   ${x.notes?`<p style="margin-top:8px">طلبه: ${esc(x.notes)}</p>`:""}</div>
+  ${x.phone?`<a class="b s" style="display:inline-block;margin-bottom:6px" target="_blank" rel="noopener" href="https://wa.me/${esc(waNum(x.phone))}?text=${encodeURIComponent("أهلاً "+(x.name||"")+"، دي نسخة تجريبية من موقعك: "+glink(Math.max(0,FIELDS.indexOf(x.field)),x.name||""))}">ابعت له لينك التجربة</a>`:""}
   <div class="row"><div><label>الحالة<select id="st">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k==x.status?"selected":""}>${v}</option>`).join("")}</select></label></div>
   <div><label>السعر المتفق (ج)<input id="tt" type="number" min="0" inputmode="numeric" value="${x.total||""}"></label></div></div>
   <label>ملاحظاتي<textarea id="on" rows="2" maxlength="1000">${esc(x.ownerNotes)}</textarea></label>
