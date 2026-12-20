@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>داوود | مواقع وتطبيقات تجرّبها قبل ما تطلبها</title>
 <meta name="description" content="مواقع وتطبيقات احترافية لكل نشاط. جرّب شكل موقعك بالاسم واللون واختار مميزاتك قبل ما نبدأ.">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e0a12">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e0a12"><meta property="og:type" content="website"><meta property="og:title" content="داوود | جرّب شكل موقعك قبل ما تطلبه"><meta property="og:description" content="اختار مجالك واكتب اسمك وشوف موقعك بشكل حقيقي في ثواني.">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,7 +82,7 @@ h3{font-size:26px;font-weight:900;margin:52px 0 6px}.lead{color:var(--mu);margin
 .pc{position:absolute;bottom:12px;left:12px;right:12px;padding:13px;border-radius:16px;background:var(--p);color:#fff;text-align:center;font-weight:800;transition:background .4s;box-shadow:0 8px 22px color-mix(in srgb,var(--p) 50%,transparent)}
 #ts{position:absolute;top:12px;left:50%;transform:translate(-50%,-90px);padding:9px 16px;border-radius:20px;background:#1b1222;color:#fff;font-size:13px;font-weight:700;transition:transform .35s;white-space:nowrap;z-index:5}#ts.show{transform:translate(-50%,0)}
 .dot{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--p);box-shadow:0 0 14px var(--p);z-index:99;pointer-events:none}
-.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.hide{display:none!important}#done{padding:18px;border-radius:16px;background:rgba(34,197,94,.12);border:1px solid #22c55e;text-align:center}#done p{margin:6px 0 12px;color:var(--mu)}.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .in{padding:20px;border-radius:20px;background:var(--bg2);border:1px solid var(--bd)}.in span{font-size:28px;color:var(--pk);display:block;margin-bottom:6px}.in b{display:block}.in small{color:var(--mu);font-size:14px}
 .note{margin-top:16px;padding:20px;border-radius:20px;border:1.5px solid var(--am);background:rgba(255,183,3,.08);display:flex;gap:14px;align-items:center}.note span{font-size:30px;color:var(--am)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}
@@ -137,7 +137,7 @@ h3{font-size:26px;font-weight:900;margin:52px 0 6px}.lead{color:var(--mu);margin
       <span class="f" style="margin:0">المميزات اللي عايزها</span><div class="ch" id="ch"></div>
       <label class="f">رقم موبايلك للتواصل<input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01xxxxxxxxx"></label>
       <label class="f">حاجة تانية عايزها؟ اكتبها بنفسك<textarea id="nt" rows="3" placeholder="مثلاً: عايز تقارير أسبوعية وتنبيه لولي الأمر"></textarea></label>
-      <a class="btn" id="ok" target="_blank" rel="noopener"><span data-ic="heart"></span>عجبني، عايز أعمل موقع</a>
+      <button class="btn" id="ok" type="button"><span data-ic="heart"></span>ابعت طلبي</button><div class="er" id="oe" role="alert" style="margin-top:6px"></div><div id="done" class="hide" role="status"></div>
       <div class="two"><a class="btn g" id="w1" target="_blank" rel="noopener"><span data-ic="chat"></span>الرقم الأول</a><a class="btn g" id="w2" target="_blank" rel="noopener"><span data-ic="chat"></span>الرقم التاني</a></div>
     </div>
     <div class="phone"><div class="scr"><div id="sc"></div><div id="ts" role="status"></div></div></div>
@@ -165,6 +165,7 @@ h3{font-size:26px;font-weight:900;margin:52px 0 6px}.lead{color:var(--mu);margin
 
   <h3>أعمالي</h3>
   <div class="works"><div class="w"><div><span data-ic="bike"></span>برق دليفري<br>تطبيق توصيل كامل</div></div><div class="w"><div><span data-ic="plus"></span>مشروعك الجاي<br>خلّينا نبدأه</div></div></div>
+<p style="text-align:center;margin-top:50px"><a href="admin.html" rel="nofollow" style="color:var(--mu);font-size:13px">دخول المالك</a></p>
 </main>
 <a class="btn fab" id="fb" target="_blank" rel="noopener"><span data-ic="chat"></span>كلمني</a>
 
@@ -193,7 +194,7 @@ function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&
 function nm(){return S.n.trim()||"نشاطك"}
 function wa(p,m){return"https://wa.me/"+p+"?text="+encodeURIComponent(m)}
 function msg(){return"أهلاً داوود، عايز أعمل موقع لمجال "+F[S.f].n+" واسم نشاطي: "+nm()+(S.x.length?". المميزات: "+S.x.map(function(i){return X[i]}).join("، "):"")+(S.nt.trim()?". تفاصيل تانية: "+S.nt.trim():"")+"."}
-function links(){var m=msg();$("ok").href=wa(PH1,m);$("w1").href=wa(PH1,m);$("w2").href=wa(PH2,m);$("nw").href=wa(PH1,"أهلاً داوود، عايز أعرف أكتر عن شغلك.");$("fb").href=wa(PH1,"أهلاً داوود، عايز موقع أو تطبيق لـ"+F[S.f].n+".")}
+function links(){var m=msg();$("w1").href=wa(PH1,m);$("w2").href=wa(PH2,m);$("nw").href=wa(PH1,"أهلاً داوود، عايز أعرف أكتر عن شغلك.");$("fb").href=wa(PH1,"أهلاً داوود، عايز موقع أو تطبيق لـ"+F[S.f].n+".")}
 $("fs").innerHTML=F.map(function(x,i){return'<option value="'+i+'">'+x.n+"</option>"}).join("");
 $("gr").innerHTML=F.map(function(x,i){return'<div class="fc" role="button" tabindex="0" data-i="'+i+'"><span>'+ic(x.i)+"</span><b>"+x.n+"</b><small>جرّبه</small></div>"}).join("");
 $("sw").innerHTML=COL.map(function(c,i){return'<button type="button" aria-label="لون '+(i+1)+'" style="background:'+c+";color:"+c+'" data-c="'+c+'"></button>'}).join("");
@@ -230,7 +231,17 @@ $("sw").onclick=function(e){if(e.target.dataset.c){S.c=e.target.dataset.c;render
 $("ch").onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i,p=S.x.indexOf(i);if(p<0)S.x.push(i);else S.x.splice(p,1);b.classList.toggle("on");links()};
 $("n2").oninput=function(){S.n=this.value;render()};
 $("nt").oninput=function(){S.nt=this.value;links()};
-$("ok").addEventListener("click",function(){if(window.saveLead)window.saveLead({name:S.n.trim().slice(0,80),phone:$("ph").value.trim().slice(0,20),status:"new",field:F[S.f].n,color:S.c,features:S.x.map(function(i){return X[i]}),notes:S.nt.trim().slice(0,500),cartTries:S.q})});
+$("ok").onclick=async function(){
+  var nv=S.n.trim(),ph=$("ph").value.trim();$("oe").textContent="";
+  if(nv.length<2){$("oe").textContent="اكتب اسمك أو اسم نشاطك الأول.";$("n2").focus();return}
+  if(ph.replace(/\D/g,"").length<8){$("oe").textContent="اكتب رقم موبايل صحيح عشان نكلمك.";$("ph").focus();return}
+  var b=this;b.disabled=true;b.textContent="جاري الإرسال...";
+  try{
+    await window.saveLead({name:nv.slice(0,80),phone:ph.slice(0,20),status:"new",field:F[S.f].n,color:S.c,features:S.x.map(function(i){return X[i]}),notes:S.nt.trim().slice(0,500),cartTries:S.q});
+    $("done").innerHTML="<b>تم استلام طلبك يا "+esc(nv)+"</b><p>هنتواصل معاك على "+esc(ph)+" في أقرب وقت.</p><a class=\"btn g\" target=\"_blank\" rel=\"noopener\" href=\""+wa(PH1,msg())+"\">كمّل على واتساب</a>";
+    $("done").classList.remove("hide");b.classList.add("hide");
+  }catch(e){b.disabled=false;b.innerHTML=ic("heart")+"ابعت طلبي";$("oe").textContent="الإرسال فشل. جرّب واتساب من الأزرار تحت."}
+};
 function th(m){document.documentElement.dataset.th=m;try{localStorage.setItem("th",m)}catch(e){}$("tg").innerHTML=ic(m=="dark"?"sun":"moon");var c=document.querySelector('meta[name=theme-color]');if(c)c.content=m=="dark"?"#0e0a12":"#f7f3fb"}
 $("tg").onclick=function(){th(document.documentElement.dataset.th=="dark"?"light":"dark")};
 function enter(name){
@@ -251,7 +262,8 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-ap
 import{getFirestore,collection,addDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyBJQ3aQxBEMOt-v0gbWroMqzfcg7IfVWtQ",authDomain:"dawoud-c0484.firebaseapp.com",projectId:"dawoud-c0484",storageBucket:"dawoud-c0484.firebasestorage.app",messagingSenderId:"837036719687",appId:"1:837036719687:web:96846c37ee728188bdbb62"});
 const db=getFirestore(app);
-window.saveLead=function(d){addDoc(collection(db,"leads"),{...d,createdAt:serverTimestamp(),page:location.href.slice(0,300)}).catch(function(e){console.warn("lead not saved",e)})};
+const NTFY="dawoud-e821ace70efe";
+window.saveLead=function(d){return addDoc(collection(db,"leads"),{...d,createdAt:serverTimestamp(),page:location.href.slice(0,300)}).then(function(r){if(NTFY)fetch("https://ntfy.sh/"+NTFY,{method:"POST",body:"طلب جديد: "+d.field}).catch(function(){});return r})};
 </script>
 </body>
 </html>

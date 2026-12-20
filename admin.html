@@ -26,7 +26,7 @@ label{font-size:13px;color:var(--mu);display:block}
 .ld{padding:14px;border-radius:18px;background:var(--bg2);border:1px solid var(--bd);margin-bottom:10px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 10px}.ld:hover{border-color:var(--pk)}
 .ld b{font-size:16px}.ld small{color:var(--mu)}.pl{padding:2px 10px;border-radius:20px;font-size:12px;font-weight:800;background:rgba(139,92,246,.18);color:var(--vi);justify-self:end}
 .pl.new{background:rgba(255,46,136,.18);color:var(--pk)}.pl.work{background:rgba(255,183,3,.18);color:var(--am)}.pl.done{background:rgba(34,197,94,.18);color:var(--gn)}.pl.x{background:rgba(239,68,68,.18);color:var(--rd)}
-#sh{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:none}#sh.on{display:block}
+#tt{position:fixed;top:12px;left:50%;transform:translate(-50%,-120px);background:var(--pk);color:#fff;padding:12px 20px;border-radius:16px;font-weight:800;z-index:60;transition:transform .35s;max-width:90vw}#tt.show{transform:translate(-50%,0)}#sh{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:none}#sh.on{display:block}
 #pn{position:absolute;bottom:0;left:0;right:0;max-height:92vh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:20px 16px 40px;max-width:760px;margin:auto;animation:up .3s}@keyframes up{from{transform:translateY(40px);opacity:0}}
 .row{display:flex;gap:8px}.row>*{flex:1}.cd{padding:14px;border-radius:16px;background:var(--bg2);border:1px solid var(--bd);margin:10px 0}
 .pay{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}.pay small{color:var(--mu);display:block}
@@ -42,22 +42,26 @@ a{color:var(--pk)}
   <div class="er" id="le" role="alert"></div><button class="b p" style="width:100%" type="submit">دخول</button></form>
 
 <div class="w hide" id="app">
-  <div class="bar"><h1>لوحة داوود</h1><button class="b s" id="tg" type="button">وضع</button><button class="b s" id="lo" type="button">خروج</button></div>
+  <div class="bar"><h1>لوحة داوود</h1><span class="tg" id="ob"></span><button class="b s" id="nt" type="button">تفعيل الإشعارات</button><button class="b s" id="tg" type="button">وضع</button><button class="b s" id="lo" type="button">خروج</button></div>
   <div class="cd"><b>لينك التجربة للعميل</b><p style="color:var(--mu);font-size:13px">العميل يفتحه ويدخل كزائر على طول، باسمه ومجاله.</p>
     <div class="row"><div><label>المجال<select id="lf"></select></label></div><div><label>اسم العميل (اختياري)<input id="ln" maxlength="60"></label></div></div>
     <input id="lu" readonly aria-label="اللينك">
     <div class="row"><button class="b s" id="lc" type="button">نسخ اللينك</button><button class="b s p" id="lw" type="button">إرسال على واتساب</button></div></div>
+  <div class="cd"><b>نسخة احتياطية واسترجاع</b><p style="color:var(--mu);font-size:13px">نزّل كل بياناتك (العملاء والدفعات) في ملف، وارجّعها وقت ما تحب.</p>
+    <div class="row"><button class="b s" id="bj" type="button">تنزيل نسخة كاملة</button><button class="b s" id="bc" type="button">تنزيل Excel</button></div>
+    <label style="margin-top:8px">استرجاع من ملف نسخة<input id="bf" type="file" accept="application/json"></label><div class="er" id="be" role="status"></div></div>
   <div class="sm" id="sm"></div>
   <div class="fl" id="fl"></div>
   <div id="ls"></div>
 </div>
 
+<div id="tt" role="status"></div>
 <div id="sh"><div id="pn"></div></div>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{getFirestore,collection,query,orderBy,onSnapshot,doc,updateDoc,addDoc,deleteDoc,writeBatch,increment,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{getFirestore,collection,query,orderBy,onSnapshot,doc,updateDoc,addDoc,deleteDoc,writeBatch,increment,serverTimestamp,setDoc,getDocs,Timestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyBJQ3aQxBEMOt-v0gbWroMqzfcg7IfVWtQ",authDomain:"dawoud-c0484.firebaseapp.com",projectId:"dawoud-c0484",storageBucket:"dawoud-c0484.firebasestorage.app",messagingSenderId:"837036719687",appId:"1:837036719687:web:96846c37ee728188bdbb62"});
 const auth=getAuth(app),db=getFirestore(app);
 const $=i=>document.getElementById(i);
@@ -74,7 +78,39 @@ const upl=()=>{$("lu").value=glink($("lf").value,$("ln").value.trim())};
 $("lf").onchange=upl;$("ln").oninput=upl;upl();
 $("lc").onclick=async()=>{try{await navigator.clipboard.writeText($("lu").value)}catch(e){$("lu").select();document.execCommand("copy")}$("lc").textContent="تم النسخ";setTimeout(()=>$("lc").textContent="نسخ اللينك",1200)};
 $("lw").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("دي نسخة تجريبية من موقعك، جرّبها: "+$("lu").value),"_blank","noopener");
+let first=true,unread=0;
+const wl=(x,t)=>`https://wa.me/${waNum(x.phone)}?text=${encodeURIComponent(t)}`;
+function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.2,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.4);o.start();o.stop(c.currentTime+.4)}catch(e){}}
+function toastA(t){const e=$("tt");e.textContent=t;e.classList.add("show");clearTimeout(toastA.t);toastA.t=setTimeout(()=>e.classList.remove("show"),4500)}
+function alertNew(d){unread++;document.title="("+unread+") لوحة داوود";const t=(d.name||"عميل جديد")+" · "+(d.field||"");beep();toastA("طلب جديد: "+t);
+  if("Notification" in window&&Notification.permission==="granted"){const o={body:t,icon:"icon-192.png",tag:"lead",dir:"rtl"};
+    const fb=()=>{try{new Notification("طلب جديد",o)}catch(e){}};
+    if(navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification("طلب جديد",o)).catch(fb);else fb()}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){unread=0;document.title="لوحة داوود"}});
+const upn=()=>{$("nt").textContent=("Notification" in window)&&Notification.permission==="granted"?"الإشعارات مفعّلة":"تفعيل الإشعارات"};upn();
+$("nt").onclick=async()=>{if(!("Notification" in window)){$("nt").textContent="غير مدعوم";return}await Notification.requestPermission();upn()};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 let L=[],flt="all",cur=null,unP=null,unL=null;
+const dl=(n,t,ty)=>{const k=document.createElement("a");k.href=URL.createObjectURL(new Blob([t],{type:ty}));k.download=n;k.click();setTimeout(()=>URL.revokeObjectURL(k.href),2000)};
+const iso=t=>t&&t.toDate?t.toDate().toISOString():null;
+const day=()=>new Date().toISOString().slice(0,10);
+$("bj").onclick=async()=>{$("be").textContent="جاري التجهيز...";const out=[];
+  for(const x of L){const{id,...r}=x;const p=await getDocs(collection(db,"leads",id,"payments"));out.push({id,data:{...r,createdAt:iso(r.createdAt)},payments:p.docs.map(d=>({id:d.id,...d.data(),createdAt:iso(d.data().createdAt)}))})}
+  dl("backup-"+day()+".json",JSON.stringify({v:1,leads:out}),"application/json");$("be").textContent="تم تنزيل النسخة."};
+const cell=v=>{v=String(v==null?"":v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+$("bc").onclick=()=>{const r=[["الاسم","الموبايل","المجال","الحالة","الإجمالي","المدفوع","المتبقي","التاريخ"],...L.map(x=>[x.name,x.phone,x.field,ST[x.status]||"",x.total||0,x.paid||0,(x.total||0)-(x.paid||0),iso(x.createdAt)||""])];
+  dl("clients-"+day()+".csv","\ufeff"+r.map(a=>a.map(cell).join(",")).join("\n"),"text/csv;charset=utf-8")};
+$("bf").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  if(!confirm("الاسترجاع هيستبدل أي عميل بنفس الرقم الموجود في الملف. تكمّل؟")){e.target.value="";return}
+  $("be").textContent="جاري الاسترجاع...";
+  try{const j=JSON.parse(await f.text());if(!Array.isArray(j.leads))throw 0;let n=0;
+    const ts=v=>v?Timestamp.fromDate(new Date(v)):serverTimestamp(),S_=(v,m)=>String(v||"").slice(0,m);
+    for(const x of j.leads){if(typeof x.id!=="string"||!x.id||x.id.includes("/"))continue;const d=x.data||{},ps=(x.payments||[]).filter(p=>typeof p.id==="string"&&p.id&&!p.id.includes("/"));
+      await setDoc(doc(db,"leads",x.id),{name:S_(d.name,80),phone:S_(d.phone,20),field:S_(d.field,30),color:S_(d.color,9),features:Array.isArray(d.features)?d.features.slice(0,20).map(String):[],notes:S_(d.notes,500),status:ST[d.status]?d.status:"new",total:Number(d.total)||0,paid:ps.reduce((a,p)=>a+(Number(p.amount)||0),0),ownerNotes:S_(d.ownerNotes,1000),page:S_(d.page,300),cartTries:Number(d.cartTries)||0,createdAt:ts(d.createdAt)});
+      for(const p of ps)await setDoc(doc(db,"leads",x.id,"payments",p.id),{amount:Number(p.amount)||0,method:S_(p.method,30),date:S_(p.date,10),note:S_(p.note,80),createdAt:ts(p.createdAt)});
+      n++}
+    $("be").textContent="تم استرجاع "+n+" عميل."}catch(x){$("be").textContent="الملف غير صالح."}
+  e.target.value=""};
 
 $("lg").onsubmit=async e=>{e.preventDefault();$("le").textContent="";
   try{await signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)}catch(x){$("le").textContent="البيانات غير صحيحة."}};
@@ -85,8 +121,8 @@ try{const m=localStorage.getItem("th");if(m)document.documentElement.dataset.th=
 onAuthStateChanged(auth,u=>{
   if(unL){unL();unL=null}
   $("lg").classList.toggle("hide",!!u);$("app").classList.toggle("hide",!u);
-  if(!u)return;
-  unL=onSnapshot(query(collection(db,"leads"),orderBy("createdAt","desc")),s=>{L=s.docs.map(d=>({id:d.id,...d.data()}));draw()},
+  if(!u)return;$("ob").textContent="المالك: "+u.email;
+  first=true;unL=onSnapshot(query(collection(db,"leads"),orderBy("createdAt","desc")),s=>{if(!first)s.docChanges().forEach(c=>{if(c.type==="added"&&!c.doc.metadata.hasPendingWrites)alertNew(c.doc.data())});first=false;L=s.docs.map(d=>({id:d.id,...d.data()}));draw()},
     ()=>{signOut(auth);$("le").textContent="الحساب ده غير مصرّح له."});
 });
 
@@ -115,6 +151,7 @@ function panel(P){
   <div style="margin-top:8px">${(x.features||[]).map(f=>`<span class="tg">${esc(f)}</span>`).join("")}</div>
   ${x.notes?`<p style="margin-top:8px">طلبه: ${esc(x.notes)}</p>`:""}</div>
   ${x.phone?`<a class="b s" style="display:inline-block;margin-bottom:6px" target="_blank" rel="noopener" href="https://wa.me/${esc(waNum(x.phone))}?text=${encodeURIComponent("أهلاً "+(x.name||"")+"، دي نسخة تجريبية من موقعك: "+glink(Math.max(0,FIELDS.indexOf(x.field)),x.name||""))}">ابعت له لينك التجربة</a>`:""}
+  ${x.phone?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"><a class="b s" target="_blank" rel="noopener" href="${wl(x,"أهلاً "+(x.name||"")+"، استلمنا طلبك وهنتواصل معاك قريباً.")}">تأكيد الاستلام</a>${rest>0?`<a class="b s" target="_blank" rel="noopener" href="${wl(x,"أهلاً "+(x.name||"")+"، تذكير ودّي بالمتبقي من الحساب: "+money(rest)+".")}">تذكير بالمتبقي</a>`:""}<a class="b s" target="_blank" rel="noopener" href="${wl(x,"أهلاً "+(x.name||"")+"، موقعك جاهز وتم تسليمه. ليك تعديلين مجانيين بعد التسليم.")}">تم التسليم</a></div>`:""}
   <div class="row"><div><label>الحالة<select id="st">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k==x.status?"selected":""}>${v}</option>`).join("")}</select></label></div>
   <div><label>السعر المتفق (ج)<input id="tt" type="number" min="0" inputmode="numeric" value="${x.total||""}"></label></div></div>
   <label>ملاحظاتي<textarea id="on" rows="2" maxlength="1000">${esc(x.ownerNotes)}</textarea></label>
