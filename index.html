@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>داوود | مواقع وتطبيقات تجرّبها قبل ما تطلبها</title>
+<meta name="claude:search" content="موقع بورتفوليو لمطوّر مواقع وتطبيقات اسمه داوود. صفحة دخول بإضاءة نيون، وبعدها معرض أفكار لمجالات مثل الدليفري والمدرسين والعيادات، ومعاينة تفاعلية على موبايل بشكل نشاط الزائر، وزرار واتساب. شبه صفحات تطبيقات الدليفري الداكنة.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e0a12"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0a12;--bg2:#1a1222;--tx:#f6eefc;--mu:#a597b4;--pk:#ff2e88;--am:#ffb703;--vi:#8b5cf6;--p:#ff2e88;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+/* LOGIN */
+#login{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 0,#2a1238,var(--bg) 65%);transition:opacity .6s,transform .6s}
+#login.out{opacity:0;transform:scale(1.08);pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:fl 9s ease-in-out infinite}
+.o1{width:260px;height:260px;background:var(--pk);top:-60px;right:-70px}
+.o2{width:240px;height:240px;background:var(--vi);bottom:-50px;left:-60px;animation-delay:-4s}
+.o3{width:140px;height:140px;background:var(--am);top:55%;right:10%;animation-delay:-2s;opacity:.25}
+@keyframes fl{50%{transform:translate(20px,-28px)}}
+.fi{position:absolute;font-size:30px;opacity:.5;animation:fl 7s ease-in-out infinite}
+.card{position:relative;width:100%;max-width:380px;padding:34px 26px 26px;border-radius:28px;background:rgba(26,18,34,.78);backdrop-filter:blur(14px);text-align:center;box-shadow:0 0 0 1px rgba(255,46,136,.35),0 0 40px rgba(255,46,136,.25),inset 0 0 30px rgba(139,92,246,.12)}
+.led{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:900;background:conic-gradient(from 0deg,var(--pk),var(--am),var(--vi),var(--pk));position:relative;animation:sp 6s linear infinite}
+.led::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg2)}
+.led b{position:relative;z-index:1;animation:sp 6s linear infinite reverse;text-shadow:0 0 14px var(--pk)}
+@keyframes sp{to{transform:rotate(360deg)}}
+h1{font-size:26px;font-weight:900;text-shadow:0 0 18px rgba(255,46,136,.7)}
+.sub{color:var(--mu);font-size:14px;margin-bottom:20px}
+.f{display:block;text-align:right;margin-bottom:14px;font-size:13px;color:var(--mu)}
+.f input,.f select{display:block;width:100%;margin-top:5px;padding:13px 14px;border-radius:14px;border:1.5px solid #3a2a4a;background:#120c19;transition:.2s}
+.f input:focus,.f select:focus{outline:0;border-color:var(--pk);box-shadow:0 0 0 4px rgba(255,46,136,.2),0 0 18px rgba(255,46,136,.4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border:0;border-radius:16px;font-weight:800;font-size:17px;cursor:pointer;background:linear-gradient(90deg,var(--pk),var(--vi));color:#fff;box-shadow:0 0 22px rgba(255,46,136,.55);transition:.2s;text-decoration:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(255,46,136,.8)}
+.btn:active{transform:scale(.97)}
+.skip{background:none;border:0;color:var(--mu);margin-top:14px;cursor:pointer;text-decoration:underline;font-size:13px}
+.err{color:var(--am);font-size:13px;min-height:20px}
+/* SITE */
+main{max-width:1000px;margin:auto;padding:0 18px 90px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:900;font-size:22px;display:flex;gap:8px;align-items:center}
+.logo i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--pk),var(--am));box-shadow:0 0 16px var(--pk)}
+.nb{padding:9px 16px;border-radius:12px;background:#25cc66;color:#04210f;font-weight:800;text-decoration:none;font-size:14px}
+.hero{padding:34px 0 18px;text-align:center}
+.hero h2{font-size:clamp(34px,8vw,64px);line-height:1.2;font-weight:900;text-shadow:0 0 30px rgba(255,46,136,.45)}
+.hero p{color:var(--mu);max-width:520px;margin:14px auto 24px;font-size:17px}
+.hero .btn{width:auto;padding:15px 34px}
+h3{font-size:26px;font-weight:900;margin:48px 0 6px}
+.lead{color:var(--mu);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.fc{cursor:pointer;text-align:center;padding:22px 10px;border-radius:22px;background:var(--bg2);border:1.5px solid #2e2140;transition:.25s}
+.fc:hover,.fc.on{border-color:var(--pk);box-shadow:0 0 28px rgba(255,46,136,.5);transform:translateY(-4px)}
+.fc span{display:block;font-size:42px;filter:drop-shadow(0 0 10px var(--pk))}
+.fc b{display:block;margin-top:6px}.fc small{color:var(--mu)}
+.demo{display:grid;gap:26px;grid-template-columns:1fr;align-items:start}
+@media(min-width:760px){.demo{grid-template-columns:1fr 320px}}
+.ctl{background:var(--bg2);border-radius:24px;padding:22px;border:1px solid #2e2140}
+.sw{display:flex;gap:10px;margin:6px 0 16px;flex-wrap:wrap}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 0 14px currentColor}
+.sw button.on{border-color:#fff}
+.phone{width:290px;max-width:100%;margin:auto;border-radius:38px;padding:10px;background:#000;box-shadow:0 0 0 2px #3a2a4a,0 0 50px color-mix(in srgb,var(--p) 55%,transparent);transition:box-shadow .4s}
+.scr{border-radius:30px;background:#faf7fc;color:#1b1222;height:520px;overflow:auto;position:relative}
+.ph{padding:20px 16px 46px;background:var(--p);color:#fff;border-radius:0 0 28px 28px;transition:background .4s}
+.ph .t{display:flex;justify-content:space-between;align-items:center}
+.ph h4{font-size:20px;font-weight:900}
+.cart{position:relative;font-size:22px}
+.cart em{position:absolute;top:-8px;left:-10px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:var(--p);font-size:12px;font-style:normal;font-weight:900;display:grid;place-items:center}
+.cart em.bump{animation:bp .3s}
+@keyframes bp{50%{transform:scale(1.6)}}
+.ph p{font-size:13px;opacity:.9}
+.it{display:flex;align-items:center;gap:12px;margin:12px;padding:12px;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.it .e{font-size:34px;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--p) 14%,#fff)}
+.it div{flex:1;font-weight:700;font-size:14px}.it small{display:block;color:#7a6c88;font-weight:600}
+.it button{width:34px;height:34px;border:0;border-radius:50%;background:var(--p);color:#fff;font-size:20px;cursor:pointer;transition:.2s}
+.it button:active{transform:scale(.8)}
+.pc{position:sticky;bottom:12px;margin:12px;padding:13px;border-radius:16px;background:var(--p);color:#fff;text-align:center;font-weight:800;transition:background .4s}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}.st{padding:18px;border-radius:20px;background:var(--bg2);border:1px solid #2e2140;counter-increment:s}.st:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pk);font-weight:900;margin-bottom:8px;box-shadow:0 0 16px var(--pk)}.st b{display:block}.st small{color:var(--mu)}.ch{display:flex;flex-wrap:wrap;gap:10px}.ch button{padding:11px 16px;border-radius:30px;border:1.5px solid #3a2a4a;background:var(--bg2);cursor:pointer;transition:.2s;font-weight:600}.ch button.on{border-color:var(--am);background:rgba(255,183,3,.14);box-shadow:0 0 18px rgba(255,183,3,.45)}.ch button:active{transform:scale(.95)}.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.w{aspect-ratio:4/3;border-radius:20px;border:2px dashed #3a2a4a;display:grid;place-items:center;text-align:center;color:var(--mu);padding:14px;font-size:14px}
+.w span{font-size:30px;display:block}
+.fab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;z-index:20;width:auto;padding:13px 20px;background:#25cc66;color:#04210f;box-shadow:0 0 24px rgba(37,204,102,.7)}
+.fab:hover{box-shadow:0 0 36px rgba(37,204,102,.9)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="login" aria-label="تسجيل الدخول">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <span class="fi" style="top:12%;left:12%">🍔</span><span class="fi" style="top:22%;right:10%;animation-delay:-3s">📚</span>
+  <span class="fi" style="bottom:14%;right:14%;animation-delay:-5s">🛵</span><span class="fi" style="bottom:20%;left:9%;animation-delay:-1s">🩺</span>
+  <form class="card" id="lf" novalidate>
+    <div class="led"><b>D</b></div>
+    <h1>أهلاً بيك عند داوود</h1>
+    <p class="sub">سجّل دخولك وشوف شكل موقعك قبل ما نبنيه</p>
+    <label class="f">اسمك أو اسم نشاطك
+      <input id="nm" autocomplete="off" placeholder="مثلاً: برجر كينج">
+    </label>
+    <label class="f">نوع شغلك
+      <select id="fs"></select>
+    </label>
+    <div class="err" id="er" role="alert"></div>
+    <button class="btn" type="submit">⚡ ادخل وجرّب</button>
+    <button class="skip" type="button" id="sk">ادخل كزائر</button>
+  </form>
+</section>
+
+<main>
+  <nav><div class="logo"><i>⚡</i>داوود</div><a class="nb" id="nw" target="_blank" rel="noopener">واتساب 💬</a></nav>
+  <section class="hero">
+    <h2 id="hh">مواقع وتطبيقات<br>تجرّبها قبل ما تطلبها</h2>
+    <p>اختار مجالك، اكتب اسمك، وشوف موقعك متصمم بالألوان والمحتوى بتوعك في ثواني.</p>
+    <a class="btn" href="#demo">🚀 جرّب بنفسك</a>
+  </section>
+
+  <h3>اختار مجالك</h3>
+  <p class="lead">اضغط على أي مجال وشوف الديمو يتغيّر.</p>
+  <div class="grid" id="gr"></div>
+
+  <h3 id="demo">ورّيني شغلي</h3>
+  <p class="lead">غيّر الاسم واللون، وجرّب تضيف للسلة جوه الموبايل.</p>
+  <div class="demo">
+    <div class="ctl">
+      <label class="f">اسم نشاطك<input id="n2" autocomplete="off" placeholder="اكتب الاسم هنا"></label>
+      <span class="f" style="margin:0">لون الهوية</span>
+      <div class="sw" id="sw"></div>
+      <a class="btn" id="ok" target="_blank" rel="noopener">❤️ عجبني</a>
+      <p class="lead" style="margin:12px 0 0;font-size:13px">زرار “عجبني” يبعتلي الفكرة اللي اخترتها على واتساب.</p>
+    </div>
+    <div class="phone"><div class="scr" id="sc"></div></div>
+  </div>
+
+  <h3>إزاي بنشتغل</h3>
+  <p class="lead">من الفكرة لحد ما موقعك يبقى أونلاين.</p>
+  <div class="steps">
+    <div class="st"><b>تجرّب</b><small>تختار مجالك وتشوف الديمو بالاسم واللون بتوعك.</small></div>
+    <div class="st"><b>تحدد</b><small>تختار المميزات اللي محتاجها وتبعتها لي على واتساب.</small></div>
+    <div class="st"><b>نصمم</b><small>أبعتلك التصميم على موبايلك وتعدّل عليه لحد ما يعجبك.</small></div>
+    <div class="st"><b>نطلق</b><small>موقعك أونلاين على لينك، وينزل على موبايل العميل كأنه تطبيق.</small></div>
+  </div>
+
+  <h3>ضيف مميزات لموقعك</h3>
+  <p class="lead">اختار اللي يناسبك، وهتتبعت معاك في رسالة “عجبني”.</p>
+  <div class="ch" id="ch"></div>
+
+  <h3>أعمالي</h3>
+  <p class="lead">هنا هتلاقي شغلي الحقيقي بصور وروابط.</p>
+  <div class="works">
+    <div class="w"><div><span>🛵</span>برق دليفري<br>تطبيق توصيل كامل</div></div>
+    <div class="w"><div><span>➕</span>مشروعك الجاي<br>خلّينا نبدأه</div></div>
+  </div>
+</main>
+
+<a class="btn fab" id="fb" target="_blank" rel="noopener">💬 كلمني</a>
+
+<script>
+var PH="201096931879";
+var F=[
+{k:"delivery",i:"🛵",n:"دليفري",t:"أسرع توصيل لحد بابك",c:"اطلب دلوقتي",it:[["🍔","برجر كلاسيك","85 ج"],["🍕","بيتزا مارجريتا","120 ج"],["🍟","بطاطس","30 ج"],["🥤","مشروب بارد","25 ج"]]},
+{k:"teacher",i:"📚",n:"مدرسين",t:"احجز حصتك واتعلم صح",c:"احجز حصة",it:[["📐","رياضيات - ثانوي","150 ج"],["🔬","مراجعة علوم","120 ج"],["🗣️","محادثة إنجليزي","100 ج"],["📝","اختبار تجريبي","مجاناً"]]},
+{k:"clinic",i:"🩺",n:"عيادات",t:"احجز كشفك من غير انتظار",c:"احجز كشف",it:[["🦷","كشف أسنان","300 ج"],["🧴","جلسة بشرة","450 ج"],["💉","متابعة","200 ج"],["👁️","فحص نظر","250 ج"]]},
+{k:"shop",i:"🛍️",n:"متاجر",t:"تسوّق وانت مكانك",c:"أضف للسلة",it:[["👟","كوتشي رياضي","890 ج"],["👜","شنطة جلد","650 ج"],["⌚","ساعة ذكية","1,200 ج"],["🕶️","نضارة شمس","350 ج"]]},
+{k:"gym",i:"🏋️",n:"جيم",t:"ابدأ رحلتك النهاردة",c:"اشترك",it:[["🏋️","اشتراك شهري","500 ج"],["🥊","كلاس ملاكمة","200 ج"],["🧘","يوجا صباحية","150 ج"],["🥗","خطة غذائية","300 ج"]]},
+{k:"cafe",i:"☕",n:"كافيه",t:"قهوتك جاهزة قبل ما توصل",c:"اطلب مسبقاً",it:[["☕","لاتيه","60 ج"],["🧋","آيس موكا","70 ج"],["🍰","تشيز كيك","85 ج"],["🥐","كرواسون","45 ج"]]}
+];
+var COL=["#ff2e88","#8b5cf6","#ff7a00","#00b894","#e11d48"];
+var S={f:0,n:"",c:COL[0],q:0};
+var $=function(i){return document.getElementById(i)};
+function wa(m){return "https://wa.me/"+PH+"?text="+encodeURIComponent(m)}
+function nm(){return S.n.trim()||"نشاطك"}
+$("fs").innerHTML=F.map(function(x,i){return '<option value="'+i+'">'+x.i+" "+x.n+"</option>"}).join("");
+$("gr").innerHTML=F.map(function(x,i){return '<div class="fc" role="button" tabindex="0" data-i="'+i+'"><span>'+x.i+"</span><b>"+x.n+"</b><small>جرّبه</small></div>"}).join("");
+$("sw").innerHTML=COL.map(function(c,i){return '<button type="button" aria-label="لون '+(i+1)+'" style="background:'+c+";color:"+c+'" data-c="'+c+'"></button>'}).join("");
+function render(){
+  var f=F[S.f];
+  document.documentElement.style.setProperty("--p",S.c);
+  var h='<div class="ph"><div class="t"><h4>'+esc(nm())+'</h4><div class="cart">🛒<em id="bd">'+S.q+'</em></div></div><p>'+f.t+'</p></div>';
+  f.it.forEach(function(x){h+='<div class="it"><span class="e">'+x[0]+"</span><div>"+x[1]+"<small>"+x[2]+'</small></div><button type="button" aria-label="إضافة">+</button></div>'});
+  h+='<div class="pc">'+f.c+(S.q?" ("+S.q+")":"")+"</div>";
+  $("sc").innerHTML=h;
+  [].forEach.call($("sc").querySelectorAll(".it button"),function(b){b.onclick=function(){S.q++;render();var e=$("bd");e.classList.add("bump")}});
+  [].forEach.call(document.querySelectorAll(".fc"),function(e,i){e.classList.toggle("on",i==S.f)});
+  [].forEach.call($("sw").children,function(b){b.classList.toggle("on",b.dataset.c==S.c)});
+  var m="أهلاً داوود، عجبني ديمو "+f.n+" واسم نشاطي: "+nm()+(S.q?" (جرّبت أضيف "+S.q+" عناصر)":"")+(S.x&&S.x.length?" | مميزات: "+S.x.map(function(i){return X[i]}).join("، "):"")+". عايز نبدأ.";
+  $("ok").href=wa(m);$("nw").href=wa("أهلاً داوود، عايز أعرف أكتر عن شغلك.");$("fb").href=wa("أهلاً داوود، عايز موقع أو تطبيق لـ"+f.n+".");
+}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pick(i){S.f=i;S.q=0;render()}
+$("gr").onclick=function(e){var t=e.target.closest(".fc");if(t){pick(+t.dataset.i);$("demo").scrollIntoView()}};
+$("gr").onkeydown=function(e){if(e.key=="Enter"||e.key==" "){var t=e.target.closest(".fc");if(t){e.preventDefault();pick(+t.dataset.i);$("demo").scrollIntoView()}}};
+$("sw").onclick=function(e){if(e.target.dataset.c){S.c=e.target.dataset.c;render()}};
+$("n2").oninput=function(){S.n=this.value;render()};
+function enter(name){
+  if(name){S.n=name;$("n2").value=name;$("hh").innerHTML="أهلاً يا "+esc(name)+"<br>جرّب موقعك الجديد"}
+  $("login").classList.add("out");
+  setTimeout(function(){$("login").style.display="none"},650);
+  render();
+}
+$("lf").onsubmit=function(e){
+  e.preventDefault();
+  var v=$("nm").value.trim();
+  if(v.length<2){$("er").textContent="اكتب اسمك أو اسم نشاطك الأول.";$("nm").focus();return}
+  S.f=+$("fs").value;enter(v);
+};
+$("sk").onclick=function(){enter("")};
+var X=["🛒 سلة وطلبات","📅 حجز مواعيد","📋 منيو QR","📊 لوحة تحكم","🔔 إشعارات","💳 دفع أونلاين","📍 تتبع الطلب","⭐ نقاط وولاء","🏷️ كوبونات وعروض","💬 شات واتساب","🌐 عربي وإنجليزي","📱 ينزل كتطبيق"];
+S.x=[];
+$("ch").innerHTML=X.map(function(x,i){return '<button type="button" data-i="'+i+'">'+x+"</button>"}).join("");
+$("ch").onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i,p=S.x.indexOf(i);if(p<0)S.x.push(i);else S.x.splice(p,1);b.classList.toggle("on");render()};
+$("ok").addEventListener("click",function(){
+  if(window.saveLead)window.saveLead({name:S.n.trim(),field:F[S.f].n,color:S.c,features:(S.x||[]).map(function(i){return X[i]}),cartTries:S.q});
+});
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){});
+render();
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getFirestore,collection,addDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyBJQ3aQxBEMOt-v0gbWroMqzfcg7IfVWtQ",authDomain:"dawoud-c0484.firebaseapp.com",projectId:"dawoud-c0484",storageBucket:"dawoud-c0484.firebasestorage.app",messagingSenderId:"837036719687",appId:"1:837036719687:web:96846c37ee728188bdbb62"});
+const db=getFirestore(app);
+window.saveLead=function(d){addDoc(collection(db,"leads"),{...d,createdAt:serverTimestamp(),page:location.href}).catch(function(e){console.warn("lead not saved",e)})};
+</script>
+</body>
+</html>
